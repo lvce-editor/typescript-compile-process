@@ -11,21 +11,13 @@ const LoadTypeScript = await import('../src/parts/LoadTypeScript/LoadTypeScript.
 
 test('loadTypeScript', async () => {
   const typescript = {}
-  // @ts-ignore
-  jest.spyOn(ImportScript, 'importScript').mockImplementation(() => {
-    return {
-      default: typescript,
-    }
-  })
+  jest.spyOn(ImportScript, 'importScript').mockResolvedValue({ default: typescript })
   const typescriptPath = '/test/typescript.js'
   expect(await LoadTypeScript.loadTypeScript(typescriptPath)).toBe(typescript)
 })
 
 test('loadTypeScript - error - missing default export', async () => {
-  // @ts-ignore
-  jest.spyOn(ImportScript, 'importScript').mockImplementation(() => {
-    return {}
-  })
+  jest.spyOn(ImportScript, 'importScript').mockResolvedValue({})
   const typescriptPath = '/test/typescript.js'
   await expect(LoadTypeScript.loadTypeScript(typescriptPath)).rejects.toThrow(
     new Error('Failed to load typescript: missing default export'),
@@ -33,7 +25,6 @@ test('loadTypeScript - error - missing default export', async () => {
 })
 
 test('loadTypeScript - error', async () => {
-  // @ts-ignore
   jest.spyOn(ImportScript, 'importScript').mockImplementation(() => {
     throw new TypeError('x is not a function')
   })
@@ -51,7 +42,6 @@ test('loadTypeScript - error - not found', async () => {
       this.code = 'ERR_MODULE_NOT_FOUND'
     }
   }
-  // @ts-ignore
   jest.spyOn(ImportScript, 'importScript').mockImplementation(() => {
     throw new ModuleNotFoundError()
   })

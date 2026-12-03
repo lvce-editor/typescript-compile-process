@@ -9,9 +9,9 @@ export const transpileTypeScript = async (code: string) => {
     Assert.string(code)
     const typescriptUri = TypeScriptPath.get()
     const typescript = await LoadTypeScript.loadTypeScript(typescriptUri)
-    const newContent = await typescript.transpileModule(code, {
+    const newContent = typescript.transpileModule(code, {
       compilerOptions: {
-        target: 'esnext',
+        target: typescript.ScriptTarget.ESNext,
       },
     })
     return {
