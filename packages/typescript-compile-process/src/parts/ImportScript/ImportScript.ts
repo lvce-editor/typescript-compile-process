@@ -1,3 +1,3 @@
-export const importScript = async <T = any>(url: string): Promise<T> => {
+export const importScript = async (url: string): Promise<{ readonly default?: unknown }> => {
   return await import(url)
 }
