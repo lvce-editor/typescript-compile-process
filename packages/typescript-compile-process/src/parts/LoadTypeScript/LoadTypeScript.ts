@@ -5,10 +5,7 @@ import { TypeScriptNotFoundError } from '../TypeScriptNotFoundError/TypeScriptNo
 
 interface TypeScriptCompiler {
   readonly ScriptTarget: { readonly ESNext: number }
-  readonly transpileModule: (
-    code: string,
-    options: { readonly compilerOptions: { readonly target: number } },
-  ) => { readonly outputText: string }
+  readonly transpileModule: (code: string, options: { readonly compilerOptions: { readonly target: number } }) => { readonly outputText: string }
 }
 
 export const loadTypeScript = async (typescriptPath: string): Promise<TypeScriptCompiler> => {

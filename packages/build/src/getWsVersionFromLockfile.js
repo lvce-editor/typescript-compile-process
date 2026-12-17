@@ -12,8 +12,7 @@ export const getWsVersionFromLockfile = async () => {
   const lockfile = await readJson(lockfilePath)
 
   // ws is always installed as a dependency of @lvce-editor/rpc
-  const wsPackage =
-    lockfile.packages?.['packages/typescript-compile-process/node_modules/ws'] || lockfile.packages?.['node_modules/ws']
+  const wsPackage = lockfile.packages?.['packages/typescript-compile-process/node_modules/ws'] || lockfile.packages?.['node_modules/ws']
   if (wsPackage?.version) {
     return `^${wsPackage.version}`
   }

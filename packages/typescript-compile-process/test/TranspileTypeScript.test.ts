@@ -14,7 +14,5 @@ test('transpileTypeScript - error - failed to load typescript', async () => {
     throw new Error(`Failed to load typescript`)
   })
   const code = ``
-  await expect(TranspileTypeScript.transpileTypeScript(code)).rejects.toThrow(
-    new Error(`Failed to transpile typescript: Failed to load typescript`),
-  )
+  await expect(TranspileTypeScript.transpileTypeScript(code)).rejects.toThrow(new Error(`Failed to transpile typescript: Failed to load typescript`))
 })
