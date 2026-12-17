@@ -1,9 +1,4 @@
-import {
-  ElectronMessagePortRpcClient,
-  ElectronUtilityProcessRpcClient,
-  NodeForkedProcessRpcClient,
-  WebSocketRpcParent,
-} from '@lvce-editor/rpc'
+import { ElectronMessagePortRpcClient, ElectronUtilityProcessRpcClient, NodeForkedProcessRpcClient, WebSocketRpcParent } from '@lvce-editor/rpc'
 import * as IpcChildType from '../IpcChildType/IpcChildType.ts'
 
 export const getModule = (method: number) => {
